@@ -51,9 +51,11 @@ Confirm the Docker Service is running and provide a screenshot similar to the on
 Confirm that your sudo user can access and print out version information using a screenshot similar to the one below
 <img width="519" height="445" alt="image" src="https://github.com/user-attachments/assets/d6013426-0669-4eb0-80f3-4230aab765e2" />  
 
-### Docker Hello-World
-### Deliverable 4.  
+### Deliverable 4. Docker Hello-World:
 After running the docker hello world application as your named user & providing a screenshot similar to the one below, explain what has happened? 
+<img width="638" height="456" alt="image" src="https://github.com/user-attachments/assets/f2eed2f5-4bae-42b4-aee3-a7e5e4810cc8" />  
+
+I prompted docker to pull hello-world, it was unable to find it localy so it pulled the image from the docker library with the newest version. After that docker created the container for hello-world from which it prints the confirmation message to show it worked.
 
 Install Docker-Compose
 Complete Step 1 in the following instructions to install docker-compose.
