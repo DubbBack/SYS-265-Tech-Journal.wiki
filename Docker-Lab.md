@@ -57,9 +57,14 @@ After running the docker hello world application as your named user & providing 
 
 I prompted docker to pull hello-world, it was unable to find it localy so it pulled the image from the docker library with the newest version. After that docker created the container for hello-world from which it prints the confirmation message to show it worked.
 
-Install Docker-Compose
-Complete Step 1 in the following instructions to install docker-compose.
-
+### Install Docker-Compose
+Complete Step 1 in the following instructions to install Docker Compose.
+```
+sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+```
+```
+sudo chmod +x /usr/local/bin/docker-compose
+```
 Deliverable 5.  Provide a screenshot similar to the one below that shows the docker-compose version.
 
 
