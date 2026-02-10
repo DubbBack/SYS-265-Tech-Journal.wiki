@@ -38,6 +38,10 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.
 sudo apt update
 sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
+### Add user to the docker group:
+```
+sudo usermod -aG docker colin
+```
 
 ### Deliverable 2.  
 Confirm the Docker Service is running and provide a screenshot similar to the one below:
