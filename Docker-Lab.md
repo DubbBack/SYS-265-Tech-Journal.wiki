@@ -75,30 +75,30 @@ Provide a screenshot similar to the one below that shows the docker-compose vers
 Hello SYS-265  
 The following command pulls down an Arch Linux based docker image, invokes it in a container, and runs  
 /bin/echo "HELLO SYS-265 SNOWY DAYS '' before deleting the container.  
+### Deliverable 6.  
 ```
 docker run --rm archlinux:latest /bin/echo "HELLO SYS-265"
-docker images
 ```
-### Deliverable 6.  
-Provide a screenshot similar to the one below showing your "Hello Message":
+Provide a screenshot similar to the one below showing your "Hello Message":  
 <img width="637" height="174" alt="image" src="https://github.com/user-attachments/assets/4e07c5f9-8bf6-4b97-9ee3-b431ba8b74b3" />
 
 You can list the downloaded images on docker01 via the following command.  
 ```
 docker images
 ```
+<img width="761" height="90" alt="image" src="https://github.com/user-attachments/assets/b319a023-9645-4c9c-bad6-1bd3e8cb022e" />  
 
-Docker Arch Linux Container  
+### Docker Arch Linux Container  
 The following commands will:  
 Print out the current version of Ubuntu on docker01  
 Print out the current version of docker01's linux kernel  
 Invoke a container of the stored Ubuntu image as well as an interactive bash command prompt  
 Print out the kernel being used by the Ubuntu container   
 Deliverable 7.  Provide a screenshot similar to the one below and an answer to the question:  Based upon the version of kernels you see displayed within and outside of the container, what do you think is going on?  
+The containers both have the same kernel because the inside of the container gets its kernel from the host which is outside the container.  
+<img width="758" height="190" alt="image" src="https://github.com/user-attachments/assets/cd76877c-a10e-48bb-ba6e-8e0f046ad10c" />  
 
-
-
-Docker Web Application  
+### Docker Web Application:
 The following command will pull down the image, application and dependencies associated with a simple python web application.  
 
 
