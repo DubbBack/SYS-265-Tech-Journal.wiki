@@ -65,8 +65,11 @@ sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-
 ```
 sudo chmod +x /usr/local/bin/docker-compose
 ```
-Deliverable 5.  Provide a screenshot similar to the one below that shows the docker-compose version.
-
+```
+docker-compose --version
+```
+### Deliverable 5.  
+Provide a screenshot similar to the one below that shows the docker-compose version.  
 
 
 Hello SYS-265
