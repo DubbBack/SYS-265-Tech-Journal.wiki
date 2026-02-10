@@ -2,13 +2,8 @@
 New VM: docker01  
 IP Address: 10.0.5.12  
 Hostname: docker01-yourname  
-
-💡This may prove more interesting than first expected, since your docker system is running Ubuntu server.  
-
-You will need to figure out how to use:  
-netplan to configure a static IP address using /etc/neplan/00-installer-config.yaml  
-update cloud.cfg to save the new hostname  
-update hostname, host file  
+<img width="626" height="143" alt="image" src="https://github.com/user-attachments/assets/6255085e-9720-430a-ae7f-5e04052c6575" />  
+  
 * Heads Up: As discussed earlier, there’s Doc Drift throughout, so please focus & proceed accordingly.  
 Network system, DNS records, hostname, domain suffix, named sudo user, & disable remote root SSH … just via Ubuntu and not CentOS.  
 Note: Ubuntu has a different group for admins than RockyOS. (Hint: use the id command as champuser to figure out what groups your named admin should be in).  
@@ -16,9 +11,33 @@ Note: Ubuntu has a different group for admins than RockyOS. (Hint: use the id co
 ***
 ### Deliverable 1.  
 Screenshot showing PuTTY or powershell SSH session from mgmt01 (use hostname, not ip address).  Elevate to root using sudo -i and within the session, ping champlain.edu.  
+<img width="531" height="539" alt="image" src="https://github.com/user-attachments/assets/9a323677-ba1e-4689-9044-92c114a839bf" />  
 
 ## Install Docker
 Follow the instructions for steps 1-3 on Digitalocean.com Community - How To Install and Use Docker on Ubuntu
+### This version of installation is deprecated
+### Install prerequisites and create keyrings folder:
+```
+sudo apt update
+sudo apt install -y ca-certificates curl gnupg
+sudo install -m 0755 -d /etc/apt/keyrings
+```
+### Add the Docker GPG key:
+```
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+  | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+```
+### Added the Docker repo for Ubuntu 24.04 (noble):
+```
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu noble stable" \
+  | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
+### Update and install Docker:
+```
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
 
 Deliverable 2.  Confirm the Docker Service is running and provide a screenshot similar to the one below:
 
