@@ -4,9 +4,9 @@ IP Address: 10.0.5.12
 Hostname: docker01-yourname  
 <img width="626" height="143" alt="image" src="https://github.com/user-attachments/assets/6255085e-9720-430a-ae7f-5e04052c6575" />  
   
-* Heads Up: As discussed earlier, there’s Doc Drift throughout, so please focus & proceed accordingly.  
-Network system, DNS records, hostname, domain suffix, named sudo user, & disable remote root SSH … just via Ubuntu and not CentOS.  
-Note: Ubuntu has a different group for admins than RockyOS. (Hint: use the id command as champuser to figure out what groups your named admin should be in).  
+* Heads Up: As discussed earlier, there’s Doc Drift throughout, so please focus & proceed accordingly.   
+* Network system, DNS records, hostname, domain suffix, named sudo user, & disable remote root SSH … just via Ubuntu and not CentOS.  
+* Note: Ubuntu has a different group for admins than RockyOS. (Hint: use the id command as champuser to figure out what groups your named admin should be in).  
 
 ***
 ### Deliverable 1.  
@@ -39,13 +39,17 @@ sudo apt update
 sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
-Deliverable 2.  Confirm the Docker Service is running and provide a screenshot similar to the one below:
+### Deliverable 2.  
+Confirm the Docker Service is running and provide a screenshot similar to the one below:
+<img width="621" height="185" alt="image" src="https://github.com/user-attachments/assets/0e5c2903-47bf-4f93-9018-dc08d7cc1f92" />  
 
+### Deliverable 3.  
+Confirm that your sudo user can access and print out version information using a screenshot similar to the one below
+<img width="519" height="445" alt="image" src="https://github.com/user-attachments/assets/d6013426-0669-4eb0-80f3-4230aab765e2" />  
 
-Deliverable 3.  Confirm that your sudo user can access and print out version information using a screenshot similar to the one below
-
-Docker Hello-World
-Deliverable 4.  After running the docker hello world application as your named user & providing a screenshot similar to the one below, explain what has happened? 
+### Docker Hello-World
+### Deliverable 4.  
+After running the docker hello world application as your named user & providing a screenshot similar to the one below, explain what has happened? 
 
 Install Docker-Compose
 Complete Step 1 in the following instructions to install docker-compose.
