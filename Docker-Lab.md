@@ -81,10 +81,12 @@ docker images
 ```
 ### Deliverable 6.  
 Provide a screenshot similar to the one below showing your "Hello Message":
+<img width="637" height="174" alt="image" src="https://github.com/user-attachments/assets/4e07c5f9-8bf6-4b97-9ee3-b431ba8b74b3" />
 
-
-
-You can list the downloaded images on docker01 via the following command.
+You can list the downloaded images on docker01 via the following command.  
+```
+docker images
+```
 
 Docker Arch Linux Container  
 The following commands will:  
