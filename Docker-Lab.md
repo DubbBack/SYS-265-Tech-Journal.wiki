@@ -1,7 +1,7 @@
 # Containerization with Docker
 New VM: docker01  
 IP Address: 10.0.5.12  
-Hostname: docker01-yourname  
+Hostname: docker01-colin  
 <img width="626" height="143" alt="image" src="https://github.com/user-attachments/assets/6255085e-9720-430a-ae7f-5e04052c6575" />  
   
 * Heads Up: As discussed earlier, there’s Doc Drift throughout, so please focus & proceed accordingly.   
