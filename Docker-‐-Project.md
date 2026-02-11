@@ -11,6 +11,7 @@ SMTP_USER=colin.woodrow@mymail.champlain.edu
 SMTP_PASS=hvqh hbps bkpv vttn
 SMTP_FROM=your_email@example.com
 ```
+Create a docker compose file with
 ```
 services:
   scheduler:
