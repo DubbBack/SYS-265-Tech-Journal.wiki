@@ -118,7 +118,7 @@ docker ps
 From the docker ps output, noted the host port mapped to container port 80 (PortX).  
 From mgmt01, browsed to:  
 ```
-http://docker01.colin.local:PORTX
+http://docker01-colin.colin.local:32768
 ```
 Stopped the container:
 ```
@@ -126,9 +126,10 @@ docker stop <container_id>
 ```
 ### Deliverable 9.  
 Screenshot showing a browsing session between mgmt01 and docker01 on the port shown in docker ps (you may have another port)  
+<img width="669" height="446" alt="image" src="https://github.com/user-attachments/assets/b948ab69-292a-432b-8f0a-bbc90f45a519" />
 
 Stop the testapp.  
-
+<img width="589" height="84" alt="image" src="https://github.com/user-attachments/assets/f5a08011-91df-4e69-ba56-38399b9f8e35" />
 
 ### Dockerized Wordpress:  
 In this example, we will use a docker compose file (docker-compose.yml) to identify the attributes of a wordpress installation to include the operating system, software and database dependencies. We will use docker-compose (as opposed to docker run) to bring up the container.   
