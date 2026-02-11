@@ -137,9 +137,64 @@ In this example, we will use a docker compose file (docker-compose.yml) to ident
 Parse instructions on Quickstart: Compose and WordPress to create and configure a new wordpress image.Tip: There are plenty of related sites to achieve this.  
 
 💣Typing a docker-compose.yml file by hand can be an exercise in frustration, if this is the first time you've attempted it.  The yml markup parsing is strictly enforced by docker-compose and is very easy to get wrong. Absolutely never use a tab.  Figure out how you can copy/paste into a file.  
+***
+Create a working directory:
+```
+sudo mkdir -p ~/wordpress
+cd ~/wordpress
+```
+Create the compose file:  
+```
+sudo nano docker-compose.yml
+```
+Configure docker-compose.yml:  
+```
+services:
+  db:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password
+    restart: always
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wpuser
+      MYSQL_PASSWORD: wp_pass
+      MYSQL_ROOT_PASSWORD: root_pass
+    volumes:
+      - db_data:/var/lib/mysql
 
+  wordpress:
+    image: wordpress:latest
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: wp_pass
+      WORDPRESS_DB_NAME: wordpress
+    depends_on:
+      - db
 
+volumes:
+  db_data:
+```
+Starting WordPress:  
+```
+docker compose up -d
+docker ps
+```
+From mgmt01, browse to:  
+```
+http://docker01-colin.colin.local:8080
+```
+Completed WordPress setup and created a page/post that included:  
 
+SYS-265  
+Wu Dong  
+(Optional stop when finished):  
+```
+docker compose down
+```
 ### Deliverable 10.  
 Provide a screenshot showing a completed Wordpress installation that contains reference to the course and your name.  You should be accessing it by hostname and not IP address.
 
