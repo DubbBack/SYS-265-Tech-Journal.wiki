@@ -118,7 +118,7 @@ docker ps
 From the docker ps output, noted the host port mapped to container port 80 (PortX).  
 From mgmt01, browsed to:  
 ```
-http://docker01.wu.local:PORTX
+http://docker01.colin.local:PORTX
 ```
 Stopped the container:
 ```
