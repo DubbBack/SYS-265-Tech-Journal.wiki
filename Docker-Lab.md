@@ -105,24 +105,33 @@ The following command will pull down the image, application and dependencies ass
 
 
 Deliverable 8.  Research the docker run command.  What does the -d and -P mean?  
-Docker Networking  
+For the Docker run command -d will run the container in detached mode, which means it runs in the background. -P for the docker run command will gather the EXPOSE ports for the image, for all of the expose ports it finds docker maps it to a host.  
+### Docker Networking  
 Take a look at your output, you should have a data element that looks similar to the one highlighted below, but likely not the same.  
-
-
 We will call this “PortX” since we are rather creative. <eye_roll>  
-
 Docker has configured packet forwarding on your base OS.  Traffic destined to host PortX/tcp will be sent to the containerized application listening on 80/tcp.  You will need to allow the port (32770/tcp in this case) that shows up in docker ps through your firewalld.  
-
-Deliverable 9.  Screenshot showing a browsing session between mgmt01 and docker01 on the port shown in docker ps (you may have another port)  
-
-
-
+### Start docker
+```
+docker run -d -P docker/getting-started
+docker ps
+```
+From the docker ps output, noted the host port mapped to container port 80 (PortX).  
+From mgmt01, browsed to:  
+```
+http://docker01.wu.local:PORTX
+```
+Stopped the container:
+```
+docker stop <container_id>
+```
+### Deliverable 9.  
+Screenshot showing a browsing session between mgmt01 and docker01 on the port shown in docker ps (you may have another port)  
 
 Stop the testapp.  
 
 
-Dockerized Wordpress  
-In this example, we will use a docker compose file (docker-compose.yml) to identify the attributes of a wordpress installation to include the operating system, software and database dependencies. We will use docker-compose (as opposed to docker run) to bring up the container.  
+### Dockerized Wordpress:  
+In this example, we will use a docker compose file (docker-compose.yml) to identify the attributes of a wordpress installation to include the operating system, software and database dependencies. We will use docker-compose (as opposed to docker run) to bring up the container.   
 
 Parse instructions on Quickstart: Compose and WordPress to create and configure a new wordpress image.Tip: There are plenty of related sites to achieve this.  
 
@@ -130,12 +139,13 @@ Parse instructions on Quickstart: Compose and WordPress to create and configure 
 
 
 
-Deliverable 10.  Provide a screenshot showing a completed Wordpress installation that contains reference to the course and your name.  You should be accessing it by hostname and not IP address.
+### Deliverable 10.  
+Provide a screenshot showing a completed Wordpress installation that contains reference to the course and your name.  You should be accessing it by hostname and not IP address.
 
 
 
 
-Deliverable 11.  Provide a link to your tech journal.  In addition to your reflection on this lab, Make sure you spend some time on how to:
+### Deliverable 11.  Provide a link to your tech journal.  In addition to your reflection on this lab, Make sure you spend some time on how to:
 configure networking and netplan on your Ubuntu system.
 The differences in adding a sudo user as well as 
 some of the frequently used docker commands you have been exposed to.  
