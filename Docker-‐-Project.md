@@ -1,3 +1,16 @@
+# Creating a time capsule email to notify me when Forza Horizon 6 is released
+### Create a file called .env to store your information
+```
+TZ=America/New_York
+
+TO_EMAIL=colin.woodrow@mymail.champlain.edu
+
+SMTP_HOST=smtp.office365.com
+SMTP_PORT=587
+SMTP_USER=colin.woodrow@mymail.champlain.edu
+SMTP_PASS=hvqh hbps bkpv vttn
+SMTP_FROM=your_email@example.com
+```
 ```
 services:
   scheduler:
@@ -59,15 +72,9 @@ services:
       - "1025:1025"
     restart: unless-stopped
 ```
-### Create a file called .env to store your information
 ```
-TZ=America/New_York
-
-TO_EMAIL=your_email@example.com
-
-SMTP_HOST=smtp.office365.com
-SMTP_PORT=587
-SMTP_USER=your_email@example.com
-SMTP_PASS=YOUR_APP_PASSWORD_OR_SMTP_PASSWORD
-SMTP_FROM=your_email@example.com
+docker compose up -d
+docker logs -f timecapsule-scheduler
 ```
+
+
