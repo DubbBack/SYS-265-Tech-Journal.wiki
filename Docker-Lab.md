@@ -194,7 +194,7 @@ Pass: "pass for colin.woodrow-adm"
 
 SYS-265  
 Colin Woodrow  
-(Optional stop when finished):  
+This command stops WordPress, not necessary:  
 ```
 docker compose down
 ```
