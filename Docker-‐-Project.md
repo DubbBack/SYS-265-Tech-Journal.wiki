@@ -1,44 +1,34 @@
 # Creating a time capsule email to notify me when Forza Horizon 6 is released
-### Create a file called .env to store your information
-```
-TZ=America/New_York
-
-TO_EMAIL=colin.woodrow@mymail.champlain.edu
-
-SMTP_HOST=smtp.office365.com
-SMTP_PORT=587
-SMTP_USER=colin.woodrow@mymail.champlain.edu
-SMTP_PASS=hvqh hbps bkpv vttn
-SMTP_FROM=your_email@example.com
-```
-Create a docker compose file with
+### Create a Docker Compose file with the scheduler container and mailpit container
 ```
 services:
   scheduler:
     image: alpine:3.20
     container_name: timecapsule-scheduler
+    depends_on:
+      - mailpit
     environment:
-      TZ: ${TZ}
+      TZ: "America/New_York"
 
-      TO_EMAIL: ${TO_EMAIL}
+      # Who to email (set this)
+      TO_EMAIL: "your_email@example.com"
 
-      SMTP_HOST: ${SMTP_HOST}
-      SMTP_PORT: ${SMTP_PORT}
-      SMTP_USER: ${SMTP_USER}
-      SMTP_PASS: ${SMTP_PASS}
-      SMTP_FROM: ${SMTP_FROM}
+      # Dev SMTP (Mailpit)
+      SMTP_HOST: "mailpit"
+      SMTP_PORT: "1025"
+
+      # If you later use real SMTP, set these (can be blank for Mailpit)
+      SMTP_USER: ""
+      SMTP_PASS: ""
+      SMTP_FROM: "timecapsule@local.test"
     command: >
       sh -lc '
         apk add --no-cache msmtp ca-certificates tzdata &&
-        update-ca-certificates &&
-
-        # msmtp config (STARTTLS on port 587)
+        # msmtp config
         cat > /etc/msmtprc <<EOF
         defaults
         auth           on
-        tls            on
-        tls_starttls   on
-        tls_trust_file /etc/ssl/certs/ca-certificates.crt
+        tls            off
         logfile        /dev/stdout
 
         account        default
@@ -50,8 +40,9 @@ services:
         EOF
         chmod 600 /etc/msmtprc &&
 
-        # Runs every year on May 19 at 09:00 local container time (TZ env)
-        # Change "0 9" to your preferred minute/hour.
+        # Busybox cron runs /etc/crontabs/root
+        # Runs every year on May 19 at 09:00 (server/container TZ)
+        # Change 9 0 to your desired hour/minute
         cat > /etc/crontabs/root <<EOF
         SHELL=/bin/sh
         PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
@@ -59,18 +50,17 @@ services:
         0 9 19 5 * printf "To: $${TO_EMAIL}\nSubject: Time Capsule Drop\n\nForza Horizon 6 has been released\n" | msmtp -t
         EOF
 
-        echo "Cron installed. Waiting for schedule..." &&
+        echo "Cron installed. Waiting for May 19..." &&
         crond -f -l 8
       '
     restart: unless-stopped
 
-  # Optional: keep this while testing, then delete this whole service
   mailpit:
     image: axllent/mailpit:latest
     container_name: timecapsule-mailpit
     ports:
-      - "8025:8025"
-      - "1025:1025"
+      - "8025:8025"   # Web UI
+      - "1025:1025"   # SMTP
     restart: unless-stopped
 ```
 ```
