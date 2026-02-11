@@ -191,10 +191,9 @@ Completed WordPress setup and created a page/post that included:
 ### Wordpress Credentials:
 User: colin.woodrow-adm  
 Pass: "pass for colin.woodrow-adm"  
-
-SYS-265  
-Colin Woodrow  
-This command stops WordPress, not necessary:  
+Email: colin.woodrow@mymail.champlain.edu  
+  
+This command stops WordPress, not necessary:   
 ```
 docker compose down
 ```
