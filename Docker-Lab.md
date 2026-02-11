@@ -132,7 +132,8 @@ Stop the testapp.
 <img width="589" height="84" alt="image" src="https://github.com/user-attachments/assets/f5a08011-91df-4e69-ba56-38399b9f8e35" />
 
 ### Dockerized Wordpress:  
-In this example, we will use a docker compose file (docker-compose.yml) to identify the attributes of a wordpress installation to include the operating system, software and database dependencies. We will use docker-compose (as opposed to docker run) to bring up the container.   
+In this example, we will use a docker compose file (docker-compose.yml) to identify the attributes of a wordpress installation to include the operating system, software and database dependencies.  
+We will use docker-compose (as opposed to docker run) to bring up the container.   
 
 Parse instructions on Quickstart: Compose and WordPress to create and configure a new wordpress image.Tip: There are plenty of related sites to achieve this.  
 <img width="626" height="89" alt="image" src="https://github.com/user-attachments/assets/7831ebf1-ff4e-49c7-9a38-e2927d5bff2f" />  
