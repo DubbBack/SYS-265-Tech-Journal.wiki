@@ -188,6 +188,9 @@ From mgmt01, browse to:
 http://docker01-colin.colin.local:8080
 ```
 Completed WordPress setup and created a page/post that included:  
+### Wordpress Credentials:
+User: colin.woodrow-adm  
+Pass: "pass for colin.woodrow-adm"  
 
 SYS-265  
 Colin Woodrow  
@@ -197,13 +200,4 @@ docker compose down
 ```
 ### Deliverable 10.  
 Provide a screenshot showing a completed Wordpress installation that contains reference to the course and your name.  You should be accessing it by hostname and not IP address.
-
-
-
-
-### Deliverable 11.  Provide a link to your tech journal.  In addition to your reflection on this lab, Make sure you spend some time on how to:
-configure networking and netplan on your Ubuntu system.
-The differences in adding a sudo user as well as 
-some of the frequently used docker commands you have been exposed to.  
-We are raising the bar on tech journal entries.  They should actually be useful and exceptionally well-formatted.
-
+<img width="940" height="524" alt="image" src="https://github.com/user-attachments/assets/5162680f-f690-4cb0-8b00-10f1ec3bff62" />
