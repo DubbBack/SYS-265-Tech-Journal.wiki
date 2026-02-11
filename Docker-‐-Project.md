@@ -3,28 +3,28 @@ services:
   scheduler:
     image: alpine:3.20
     container_name: timecapsule-scheduler
-    depends_on:
-      - mailpit
     environment:
-      TZ: "America/New_York"
+      TZ: ${TZ}
 
-      TO_EMAIL: "colin.woodrow@mymail.champlain.edu"
+      TO_EMAIL: ${TO_EMAIL}
 
-      SMTP_HOST: "mailpit"
-      SMTP_PORT: "1025"
-
-      # If you later use real SMTP, set these (can be blank for Mailpit)
-      SMTP_USER: ""
-      SMTP_PASS: ""
-      SMTP_FROM: "timecapsule@local.test"
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASS: ${SMTP_PASS}
+      SMTP_FROM: ${SMTP_FROM}
     command: >
       sh -lc '
         apk add --no-cache msmtp ca-certificates tzdata &&
-        # msmtp config
+        update-ca-certificates &&
+
+        # msmtp config (STARTTLS on port 587)
         cat > /etc/msmtprc <<EOF
         defaults
         auth           on
-        tls            off
+        tls            on
+        tls_starttls   on
+        tls_trust_file /etc/ssl/certs/ca-certificates.crt
         logfile        /dev/stdout
 
         account        default
@@ -36,9 +36,8 @@ services:
         EOF
         chmod 600 /etc/msmtprc &&
 
-        # Busybox cron runs /etc/crontabs/root
-        # Runs every year on May 19 at 09:00 (server/container TZ)
-        # Change 9 0 to your desired hour/minute
+        # Runs every year on May 19 at 09:00 local container time (TZ env)
+        # Change "0 9" to your preferred minute/hour.
         cat > /etc/crontabs/root <<EOF
         SHELL=/bin/sh
         PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
@@ -46,16 +45,29 @@ services:
         0 9 19 5 * printf "To: $${TO_EMAIL}\nSubject: Time Capsule Drop\n\nForza Horizon 6 has been released\n" | msmtp -t
         EOF
 
-        echo "Cron installed. Waiting for May 19..." &&
+        echo "Cron installed. Waiting for schedule..." &&
         crond -f -l 8
       '
     restart: unless-stopped
 
+  # Optional: keep this while testing, then delete this whole service
   mailpit:
     image: axllent/mailpit:latest
     container_name: timecapsule-mailpit
     ports:
-      - "8025:8025"   # Web UI
-      - "1025:1025"   # SMTP
+      - "8025:8025"
+      - "1025:1025"
     restart: unless-stopped
+```
+### Create a file called .env to store your information
+```
+TZ=America/New_York
+
+TO_EMAIL=your_email@example.com
+
+SMTP_HOST=smtp.office365.com
+SMTP_PORT=587
+SMTP_USER=your_email@example.com
+SMTP_PASS=YOUR_APP_PASSWORD_OR_SMTP_PASSWORD
+SMTP_FROM=your_email@example.com
 ```
