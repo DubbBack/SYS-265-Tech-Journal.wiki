@@ -190,7 +190,7 @@ http://docker01-colin.colin.local:8080
 Completed WordPress setup and created a page/post that included:  
 
 SYS-265  
-Wu Dong  
+Colin Woodrow  
 (Optional stop when finished):  
 ```
 docker compose down
