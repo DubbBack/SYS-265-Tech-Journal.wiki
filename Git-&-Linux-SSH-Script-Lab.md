@@ -14,6 +14,10 @@ Verify the config:
 ```
 git config --global --list
 ```
+### Git Clone:
+```
+git clone https://github.com/DubbBack/PrivateTechJournal
+```
 ## Problem I encountered, could not authorize git clone; solution is to add gh to authorize git hub
 ```
 sudo apt install -y gh
@@ -23,10 +27,8 @@ Log in steps:
 * GitHub.com
 * HTTPS
 * Login with a web browser
-
-### Git Clone:
 ```
-git clone https://github.com/DubbBack/PrivateTechJournal
+gh repo clone DubbBack/PrivateTechJournal
 ```
 ### Personal Access Token: 
 ```
