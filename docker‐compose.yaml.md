@@ -1,3 +1,4 @@
+```
 services:
   postgres:
     image: postgres:16-alpine
@@ -58,3 +59,4 @@ services:
 
 volumes:
   pgdata:
+```
