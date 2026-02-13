@@ -59,7 +59,7 @@ git add SYS265/docker01/
 git commit -m "Update docker01 files for SYS265"
 git push
 ```
-<img width="1082" height="984" alt="image" src="https://github.com/user-attachments/assets/c7a4f9cc-4e53-4005-8ab0-b87e3f57d9e3" />
+<img width="712" height="984" alt="image" src="https://github.com/user-attachments/assets/e4c4d0c5-d3e2-4579-bf64-0adf67e794e9" />
 
 ***
 ### Recovering Deleted files:
