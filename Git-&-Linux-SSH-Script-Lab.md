@@ -30,6 +30,7 @@ Log in steps:
 ```
 gh repo clone DubbBack/PrivateTechJournal
 ```
+***
 ### Create a directory structure
 Example of structure: ~/PrivatTechJournal/SYS265/docker01  
 Display all files that can be placed our repo:  
@@ -42,4 +43,19 @@ If you need to rename a file because of conflicting file names you can also use 
 ```
 mv docker-compose.yaml wordpress-docker-compose.yaml
 ```
-A common problem is having your permisions denied to fix just run sudo at the front of the command  
+A common problem is having your permissions denied to fix just run sudo at the front of the command  
+### Git Add, Commit and Push:
+Now it is time to send those files we organised into our directory to GitHub  
+*** 
+First lets check and the status of git
+```
+cd ~/PrivateTechJournal
+git status
+```
+```
+git add SYS265/docker01/
+```
+```
+git commit -m "Update docker01 files for SYS265"
+git push
+```
