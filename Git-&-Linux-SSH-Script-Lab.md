@@ -65,3 +65,4 @@ git push
 ### Recovering Deleted files:
 <img width="801" height="380" alt="image" src="https://github.com/user-attachments/assets/8acbc474-b8e8-4e68-802c-c4a02c1d040a" />  
 
+## Installing git on Windows (mgmt)
