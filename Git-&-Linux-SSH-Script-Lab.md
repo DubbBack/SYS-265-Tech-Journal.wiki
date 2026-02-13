@@ -30,7 +30,15 @@ Log in steps:
 ```
 gh repo clone DubbBack/PrivateTechJournal
 ```
-### Personal Access Token: 
+### Create a directory structure
+Example of structure: ~/PrivatTechJournal/SYS265/docker01  
+Display all files that can be placed our repo:  
 ```
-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
+ls -R
+find ~ -maxdepth 2 -type f
+```
+You can now see all the files that can be moved to our repo you can uses the commands cp or mv to copy/move the files  
+If you need to rename a file because of conflicting file names you can also use the mv command, Example:  
+```
+mv docker-compose.yaml wordpress-docker-compose.yaml
 ```
