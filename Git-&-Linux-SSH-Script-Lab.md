@@ -14,3 +14,7 @@ Verify the config:
 ```
 git config --global --list
 ```
+### Git Clone:
+```
+git clone https://github.com/DubbBack/PrivateTechJournal
+```
