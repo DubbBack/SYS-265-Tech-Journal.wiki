@@ -1,19 +1,24 @@
 # Create the N8N tool and create and trigger an email to notify me when Forza Horizon 6 is released
+### Create a directory for the Docker application:
+```
+sudo mkdir email_alerts
+cd email_alerts
+```
 ### Create a Docker Compose file with the scheduler container and mailpit container
 call it docker-compose.yaml
 ```
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: timecapsule-postgres
+    container_name: emailalert-postgres
     environment:
-      POSTGRES_DB: capsule
-      POSTGRES_USER: capsule
-      POSTGRES_PASSWORD: capsule_pw_change_me
+      POSTGRES_DB: alert
+      POSTGRES_USER: alert
+      POSTGRES_PASSWORD: alert_pw
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U capsule -d capsule"]
+      test: ["CMD-SHELL", "pg_isready -U alert -d alert"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -21,7 +26,7 @@ services:
 
   n8n:
     image: n8nio/n8n:latest
-    container_name: timecapsule-n8n
+    container_name: emailalert-n8n
     ports:
       - "5678:5678"
     environment:
@@ -44,9 +49,9 @@ services:
       DB_TYPE: "postgresdb"
       DB_POSTGRESDB_HOST: "postgres"
       DB_POSTGRESDB_PORT: "5432"
-      DB_POSTGRESDB_DATABASE: "capsule"
-      DB_POSTGRESDB_USER: "capsule"
-      DB_POSTGRESDB_PASSWORD: "capsule_pw_change_me"
+      DB_POSTGRESDB_DATABASE: "alert"
+      DB_POSTGRESDB_USER: "alert"
+      DB_POSTGRESDB_PASSWORD: "alert_pw"
     depends_on:
       postgres:
         condition: service_healthy
@@ -54,7 +59,7 @@ services:
 
   mailpit:
     image: axllent/mailpit:latest
-    container_name: timecapsule-mailpit
+    container_name: emailalert-mailpit
     ports:
       - "8025:8025"  # Mailpit web UI
       - "1025:1025"  # SMTP port
@@ -65,7 +70,7 @@ volumes:
 ```
 ```
 docker compose up -d
-docker logs -f timecapsule-scheduler
+docker logs -f emailalert-scheduler
 ```
 ## Open the N8N tools dashboard:
 Browes to: http://docker01-colin.colin.local:5678  
@@ -111,7 +116,7 @@ Configure Email Alert:
 
 Click save and then exit the window:
 * Operation: Send
-* timecapsule@local.test
+* emailalert@local.test
 * To Email: colin.woodrow@mymail.champlain.edu
 * Email Format: Text
 
