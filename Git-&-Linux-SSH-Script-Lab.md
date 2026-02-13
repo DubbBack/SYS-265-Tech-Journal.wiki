@@ -18,7 +18,7 @@ git config --global --list
 ```
 git clone https://github.com/DubbBack/PrivateTechJournal
 ```
-## Problem I encountered, could not authorize git clone; solution is to add gh to authorize git hub
+## Problem I encountered, could not authorize credentials during git clone; solution is to add gh to authorize git hub
 ```
 sudo apt install -y gh
 gh auth login
