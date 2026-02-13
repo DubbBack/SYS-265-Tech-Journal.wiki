@@ -7,3 +7,10 @@ git --version
 Setup for commits:
 ```
 git config --global user.name "Colin Woodrow"
+git config --global user.email "colin.woodrow@mymail.champlain.edu"
+git config --global init.defaultBranch main
+```
+Verify the config:
+```
+git config --global --list
+```
