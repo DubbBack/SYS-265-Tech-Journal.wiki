@@ -42,3 +42,4 @@ If you need to rename a file because of conflicting file names you can also use 
 ```
 mv docker-compose.yaml wordpress-docker-compose.yaml
 ```
+A common problem is having your permisions denied to fix just run sudo at the front of the command  
