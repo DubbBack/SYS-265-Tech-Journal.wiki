@@ -16,9 +16,9 @@ git config --global --list
 ```
 ### Git Clone:
 ```
-Personal Access Token: 
+git clone https://github.com/DubbBack/PrivateTechJournal
+```
+### Personal Access Token: 
 ```
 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
-```
-git clone https://github.com/DubbBack/PrivateTechJournal
 ```
