@@ -70,7 +70,7 @@ volumes:
 ```
 ```
 docker compose up -d
-docker logs -f emailalert-scheduler
+docker logs -f timecapsule-scheduler
 ```
 ## Open the N8N tools dashboard:
 Browes to: http://docker01-colin.colin.local:5678  
