@@ -111,4 +111,132 @@ git pull
 Output should look something like this:  
 <img width="636" height="362" alt="image" src="https://github.com/user-attachments/assets/00d05a09-9869-4354-bb12-99e9a9aeefd6" />
 
+## Installing git on web01:
+```
+sudo dnf -y install git
+git config --global user.name "DubbBack"
+git config --global user.email "colin.woodrow@mymail.champlain.edu"
+```
+```
+ssh-keygen -t ed25519 -C "colin.woodrow@mymail.champlain.edu"
+```
+```
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+```
+```
+git clone git@github.com:DubbBack/PrivateTechJournal.git
+```
+### Create a few directories and a shell script called secure-ssh.sh
+```
+cd ~/PrivateTechJournal/SYS265/
+mkdir -p linux/{public-keys,centos7}
+cd linux/
+ls
+```
+```
+sudo dnf install -y nano
+```
+```
+nano centos7/secure-ssh.sh
+```
+```
+#secure.ssh
+#author DubbBack
+#creates a new ssh user using $1 parameter
+#add a public key from the local repo or curled from the remote repo
+#removes ability to ssh in
+echo "all your code goes here"
+```
+```
+chmod +x centos7/secure-ssh.sh
+cat centos7/secure-ssh.sh
+```
+### Create an RSA Keypair on web01, with no passphrase required.
+```
+cd public-keys/
+```
+### Secure-ssh.sh script
+```
+#!/bin/bash
+# secure-ssh.sh
+# Author: [Your Name]
+# Purpose: Create a user with SSH key-based authentication only
+# Usage: ./secure-ssh.sh <username>
 
+# Check if script is run as root
+if [[ $EUID -ne 0 ]]; then
+   echo "This script must be run as root (use sudo)"
+   exit 1
+fi
+
+# Check if username parameter provided
+if [ $# -eq 0 ]; then
+    echo "Usage: $0 <username>"
+    echo "Example: $0 testuser"
+    exit 1
+fi
+
+# Assign parameter to variable
+USERNAME=$1
+
+# Check if user already exists
+if id "$USERNAME" &>/dev/null; then
+    echo "User $USERNAME already exists"
+    exit 1
+fi
+
+# Create user with home directory and bash shell
+echo "Creating user: $USERNAME"
+useradd -m -s /bin/bash "$USERNAME"
+
+# Create .ssh directory for user
+echo "Setting up SSH directory"
+mkdir -p /home/$USERNAME/.ssh
+
+# Set ownership of .ssh directory
+chown $USERNAME:$USERNAME /home/$USERNAME/.ssh
+
+# Set restrictive permissions on .ssh directory
+chmod 700 /home/$USERNAME/.ssh
+
+# Copy public key from repository to authorized_keys
+# Adjust path based on your repository location
+REPO_PATH="/home/yourname/repos/[repo-name]"
+PUBKEY_PATH="$REPO_PATH/SYS265/linux/keys/web01.pub"
+
+if [ -f "$PUBKEY_PATH" ]; then
+    echo "Installing SSH public key"
+    cp "$PUBKEY_PATH" /home/$USERNAME/.ssh/authorized_keys
+    
+    # Set ownership of authorized_keys
+    chown $USERNAME:$USERNAME /home/$USERNAME/.ssh/authorized_keys
+    
+    # Set restrictive permissions
+    chmod 600 /home/$USERNAME/.ssh/authorized_keys
+    
+    echo "SSH key authentication configured for $USERNAME"
+else
+    echo "Error: Public key not found at $PUBKEY_PATH"
+    echo "Please ensure web01.pub exists in repository"
+    exit 1
+fi
+
+# Disable password authentication for this user
+# User can only login via SSH key
+echo "User $USERNAME created successfully"
+echo "SSH key-based authentication enabled"
+echo "Test with: ssh $USERNAME@$(hostname)"
+
+# Optional: Disable root SSH login (for CentOS/Rocky)
+# Ubuntu already has this disabled by default
+# Uncomment the following lines for CentOS/Rocky systems:
+#
+# echo "Disabling root SSH login"
+# sed -i 's/^PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config
+# sed -i 's/^#PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config
+# systemctl restart sshd
+# echo "Root SSH login disabled"
+
+exit 0
+```
