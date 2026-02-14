@@ -66,3 +66,37 @@ git push
 <img width="801" height="380" alt="image" src="https://github.com/user-attachments/assets/8acbc474-b8e8-4e68-802c-c4a02c1d040a" />  
 
 ## Installing git on Windows (mgmt)
+Search in Chrome to find the installation for git on Windows  
+Configure with the default settings.  
+Open Git Bash and clone your Repo: 
+```
+cd Desktop/
+```
+```
+git clone https://github.com/DubbBack/PrivatetechJournal
+```
+Log in to GitHub if it doesn't do it automatically  
+Moddify the repo you just added  
+```
+cd PrivateTechJournal/SYS265
+mkdir mgmt01
+cd mgmt01
+```
+```
+echo hostname >> README.md
+cat README.md
+```
+```
+git add .
+git commit -m "README"
+git push
+```
+### Oops, we wanted the actual hostname. Figure out how to use echo to display the hostname in the readme file: 
+```
+echo "$(hostname)" > README.md
+git add .
+git commit -m "oops"
+git push
+```
+<img width="885" height="875" alt="image" src="https://github.com/user-attachments/assets/32ef9113-39e6-4be0-9377-62cc27db61fe" />
+
