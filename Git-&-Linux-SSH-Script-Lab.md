@@ -240,3 +240,21 @@ echo "Test with: ssh $USERNAME@$(hostname)"
 
 exit 0
 ```
+```
+git add .
+git commit -m "secure-ssh file configured"
+git push
+```
+on docker go here to test the script but first do a git pull
+```
+cd ~/PrivateTechJournal
+git pull
+```
+```
+cd ~/PrivateTechJournal/SYS265/linux/centos7/
+sudo ./secure-ssh.sh colintest
+```
+Go back to web01 and do a paswordless login
+```
+ssh colintest@docker01-colin.colin.local
+```
