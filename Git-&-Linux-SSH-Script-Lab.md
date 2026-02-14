@@ -100,3 +100,15 @@ git push
 ```
 <img width="885" height="875" alt="image" src="https://github.com/user-attachments/assets/32ef9113-39e6-4be0-9377-62cc27db61fe" />
 
+### Update docker01 so the mgmt directory is added: 
+First we need to see if docker is ready to pull
+```
+git status
+```
+```
+git pull
+```
+Output should look something like this:  
+<img width="636" height="362" alt="image" src="https://github.com/user-attachments/assets/00d05a09-9869-4354-bb12-99e9a9aeefd6" />
+
+
