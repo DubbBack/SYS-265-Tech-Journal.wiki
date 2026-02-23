@@ -9,4 +9,19 @@ Create the following Linux accounts:
 - On controller, create a named sudo user (your name), & another sudo user named ‘deployer’
 - On ansible1 and ansible2, create a sudo user named ‘deployer’
 - All deployer passwords should be the same  
-deployer password: SYSdep25
+deployer password: SYSdep25  
+controller:  
+```
+sudo adduser colin
+sudo usermod -aG sudo colin
+sudo adduser deployer
+sudo usermod -aG sudo deployer
+```
+ansible01 and 02:  
+```
+sudo adduser deployer
+sudo passwd deployer
+sudo usermod -aG wheel deployer
+```
+
+
