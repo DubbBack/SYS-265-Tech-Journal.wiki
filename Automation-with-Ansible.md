@@ -8,4 +8,5 @@ Please Power down and say goodbye to web, nmon, and docker.  These systems will 
 Create the following Linux accounts:  
 - On controller, create a named sudo user (your name), & another sudo user named ‘deployer’
 - On ansible1 and ansible2, create a sudo user named ‘deployer’
-- All deployer passwords should be the same
+- All deployer passwords should be the same  
+deployer password: SYSdep25
