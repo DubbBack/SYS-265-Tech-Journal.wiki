@@ -30,7 +30,7 @@ sudo apt update
 sudo apt install -y ansible
 ansible --version
 ```
-### Create /etc/sudoers.d/sys265 on all Linux systems:
+Create /etc/sudoers.d/sys265 on all Linux systems:
 ```
 sudo 
 
