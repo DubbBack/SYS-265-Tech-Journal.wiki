@@ -30,7 +30,50 @@ sudo apt update
 sudo apt install -y ansible
 ansible --version
 ```
-Create /etc/sudoers.d/sys265 on all Linux systems:
+Create /etc/sudoers.d/sys265 on all Linux systems:  
+<img width="743" height="113" alt="image" src="https://github.com/user-attachments/assets/0ee431df-7471-4fce-927b-358d8d95b67b" />
+
+On controller:  
 ```
-sudo 
+sudo nano /etc/sudoers.d/sys265
+```
+On ansible01 and 02:
+```
+sudo vi /etc/sudoers.d/sys265
+```
+
+As the deployer user on controller, create an RSA keypair with a passphrase protected private key and using ssh-copy-id, add deployer@controller's public key to the deployer accounts on ansible1 and ansible2.  
+```
+eval $(ssh-agent)
+ssh-keygen -t rsa -b 4096 -C "deployer"
+```
+Copy the public key to the remote server  
+```
+ssh-copy-id deployer@ansible01-colin
+exit
+ssh-copy-id deployer@ansible02-colin
+```
+## First run with ansible:
+```
+pwd
+mkdir -p ansible/roles
+cd ansible/
+echo ansible01-colin >> inventory.txt
+echo ansible02-colin >> inventory.txt
+cat inventory.txt
+ansible all -m ping -i inventory.txt
+```
+Try a few ad-hoc operating system commands similar to the use of id below.  
+ad-hoc commands:  
+- ping
+- shell
+- dnf
+- service
+- user
+- command  
+
+#Note command will allow you run Linux commands with their normal arguments
+```
+ansible all -m command -a "ip a" -i inventory.txt
+```
 
