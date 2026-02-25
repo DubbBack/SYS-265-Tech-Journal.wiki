@@ -78,8 +78,8 @@ ansible all -m command -a "ip a" -i inventory.txt
 ```
 ### Install webmin:
 ```
-cd /home/deployer/ansible/
-ansible-galaxy role install semuadmin.webmin
+mkdir -p ansible/roles
+ansible-galaxy role install semuadmin.webmin -p ansible/roles
 ```
 Next:
 ```
