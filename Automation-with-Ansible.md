@@ -131,4 +131,6 @@ Copy this:
         immediate: true
       when: ansible_facts.os_family == "RedHat"
 ```
-
+```
+ansible-playbook -i inventory.txt roles/webmin.yml --syntax-check
+```
