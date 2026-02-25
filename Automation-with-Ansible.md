@@ -134,3 +134,4 @@ Copy this:
 ```
 ansible-playbook -i inventory.txt roles/webmin.yml --syntax-check
 ```
+Browse to http://ansible02-colin.colin.local:10000
