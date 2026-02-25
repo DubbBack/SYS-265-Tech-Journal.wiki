@@ -146,9 +146,10 @@ From your Ansible project directory:
 mkdir -p group_vars
 ansible-vault create group_vars/ansible01.yml
 ```
+Password: Ch@mpl@1n!25  
 Put this inside the vault file:  
 ```
-datadog_api_key: "PASTE_YOUR_DD_API_KEY"
+datadog_api_key: "123456"
 datadog_site: "datadoghq.com"
 datadog_agent_major_version: 7
 ```
