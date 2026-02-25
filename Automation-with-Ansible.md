@@ -63,6 +63,7 @@ echo ansible02-colin >> inventory.txt
 cat inventory.txt
 ansible all -m ping -i inventory.txt
 ```
+Now edit the inventory.txt file puting the webmin label under ansible02-colin  
 Try a few ad-hoc operating system commands similar to the use of id below.  
 ad-hoc commands:  
 - ping
@@ -76,7 +77,7 @@ ad-hoc commands:
 ```
 ansible all -m command -a "ip a" -i inventory.txt
 ```
-### Install webmin:
+### Install Webmin:
 ```
 mkdir -p ansible/roles
 ansible-galaxy role install semuadmin.webmin -p ansible/roles
@@ -134,4 +135,8 @@ Copy this:
 ```
 ansible-playbook -i inventory.txt roles/webmin.yml --syntax-check
 ```
-Browse to http://ansible02-colin.colin.local:10000
+Browse to http://ansible02-colin.colin.local:10000  
+
+### Create a role on ansible01-colin
+Creating the datadog role:  
+Edit the inventory.txt add the datadog role under ansible01-colin  
