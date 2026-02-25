@@ -140,3 +140,34 @@ Browse to http://ansible02-colin.colin.local:10000
 ### Create a role on ansible01-colin
 Creating the datadog role:  
 Edit the inventory.txt add the datadog role over ansible01-colin  
+1. Create an encrypted vars file for the API key (best practice)  
+From your Ansible project directory:  
+```
+mkdir -p group_vars
+ansible-vault create group_vars/ansible01.yml
+```
+Put this inside the vault file:  
+```
+datadog_api_key: "PASTE_YOUR_DD_API_KEY"
+datadog_site: "datadoghq.com"
+datadog_agent_major_version: 7
+```
+2. Create the playbook datadog.yml
+```
+---
+- name: Install and configure Datadog Agent
+  hosts: ansible01
+  become: true
+  gather_facts: true
+
+  roles:
+    - role: DataDog.datadog
+      vars:
+        # Optional nice-to-haves
+        datadog_agent_flavor: "datadog-agent"
+        datadog_config:
+          tags:
+            - "env:lab"
+            - "role:ansible01"
+          log_level: "info"
+```
