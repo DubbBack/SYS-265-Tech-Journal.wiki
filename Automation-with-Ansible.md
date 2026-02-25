@@ -76,4 +76,58 @@ ad-hoc commands:
 ```
 ansible all -m command -a "ip a" -i inventory.txt
 ```
+### Install webmin:
+```
+cd /home/deployer/ansible/
+ansible-galaxy role install semuadmin.webmin
+```
+Next:
+```
+ls roles
+```
+If the roles directory does not show semuadmin.webmin go to the following directory, else skip:
+```
+cd /home/deployer/.ansible/
+```
+sudo nano roles/webmin.yml
+```
+Copy this:
+```
+---
+- name: webmin SYS265
+  hosts: webmin
+  become: true
+
+  vars:
+    install_utilities: false
+    enable_firewalld: true
+
+  roles:
+    - semuadmin.webmin
+
+  # Optional “belt and suspenders” for RHEL/Rocky/CentOS: make sure firewalld is present/running
+  tasks:
+    - name: Ensure firewalld + python-firewall are installed (RHEL family)
+      ansible.builtin.dnf:
+        name:
+          - firewalld
+          - python3-firewall
+        state: present
+      when: ansible_facts.os_family == "RedHat"
+
+    - name: Ensure firewalld is running (RHEL family)
+      ansible.builtin.service:
+        name: firewalld
+        state: started
+        enabled: true
+      when: ansible_facts.os_family == "RedHat"
+
+    - name: Open Webmin port (10000/tcp) via firewalld
+      ansible.posix.firewalld:
+        port: 10000/tcp
+        permanent: true
+        state: enabled
+        immediate: true
+      when: ansible_facts.os_family == "RedHat"
+```
 
