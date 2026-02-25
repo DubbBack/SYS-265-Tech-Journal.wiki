@@ -139,4 +139,4 @@ Browse to http://ansible02-colin.colin.local:10000
 
 ### Create a role on ansible01-colin
 Creating the datadog role:  
-Edit the inventory.txt add the datadog role under ansible01-colin  
+Edit the inventory.txt add the datadog role over ansible01-colin  
