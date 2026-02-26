@@ -138,37 +138,104 @@ ansible-playbook -i inventory.txt roles/webmin.yml --syntax-check
 Browse to http://ansible02-colin.colin.local:10000  
 
 ### Create a role on ansible01-colin
-Creating the datadog role:  
-Edit the inventory.txt add the datadog role over ansible01-colin  
-1. Create an encrypted vars file for the API key (best practice)  
+Creating a role that installs vim and curl  
+1) Create the role skeleton  
 From your Ansible project directory:  
 ```
-mkdir -p host_vars
-ansible-vault create host_vars/ansible01.yml
+mkdir -p roles/rocky_simple/{tasks,defaults,meta}
 ```
-Password: Ch@mpl@1n!25  
-Put this inside the vault file:  
+2) Create roles/rocky_simple/meta/main.yml  
 ```
-datadog_api_key: "MyKey"
-datadog_site: "datadoghq.com"
-datadog_agent_major_version: 7
-```
-2. Create the playbook datadog.yml
-```
+cat > roles/rocky_simple/meta/main.yml <<'EOF'
 ---
-- name: Install and configure Datadog Agent
-  hosts: ansible01
+galaxy_info:
+  role_name: rocky_simple
+  author: colin
+  description: Simple baseline setup for Rocky Linux (packages + motd + chrony)
+  license: MIT
+  min_ansible_version: "2.12"
+  platforms:
+    - name: EL
+      versions:
+        - "8"
+        - "9"
+dependencies: []
+EOF
+```
+3) Create roles/rocky_simple/defaults/main.yml
+```
+cat > roles/rocky_simple/defaults/main.yml <<'EOF'
+---
+rocky_simple_packages:
+  - vim
+  - curl
+
+rocky_simple_motd_file: /etc/motd.d/99-ansible-managed
+rocky_simple_motd_text: |
+  Managed by Ansible.
+  Host: {{ inventory_hostname }}
+EOF
+```
+4) Create roles/rocky_simple/tasks/main.yml
+```
+cat > roles/rocky_simple/tasks/main.yml <<'EOF'
+---
+- name: Ensure this role only runs on Rocky/RHEL family
+  ansible.builtin.assert:
+    that:
+      - ansible_facts.os_family == "RedHat"
+    fail_msg: "This role is intended for Rocky/RHEL-family systems."
+
+- name: Install baseline packages
+  ansible.builtin.dnf:
+    name: "{{ rocky_simple_packages }}"
+    state: present
+
+- name: Ensure /etc/motd.d exists
+  ansible.builtin.file:
+    path: /etc/motd.d
+    state: directory
+    mode: "0755"
+
+- name: Add a small Ansible-managed MOTD snippet
+  ansible.builtin.copy:
+    dest: "{{ rocky_simple_motd_file }}"
+    content: "{{ rocky_simple_motd_text }}\n"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Ensure chrony is installed
+  ansible.builtin.dnf:
+    name: chrony
+    state: present
+
+- name: Enable and start chronyd
+  ansible.builtin.service:
+    name: chronyd
+    state: started
+    enabled: true
+EOF
+```
+5) Create a tiny playbook to run the role  
+Create roles/rocky_simple.yml (or site.yml):  
+```
+cat > roles/rocky_simple.yml <<'EOF'
+---
+- name: Apply simple Rocky baseline role
+  hosts: ansible01-colin
   become: true
   gather_facts: true
 
   roles:
-    - role: DataDog.datadog
-      vars:
-        # Optional nice-to-haves
-        datadog_agent_flavor: "datadog-agent"
-        datadog_config:
-          tags:
-            - "env:lab"
-            - "role:ansible01"
-          log_level: "info"
+    - rocky_simple
+EOF
+```
+6) Run it
+```
+ansible-playbook -i inventory.txt roles/rocky_simple.yml
+```
+7) Quick verification commands
+```
+ansible ansible01-colin -i inventory.txt -b -m shell -a "rpm -q vim curl chrony && systemctl is-active chronyd && ls -l /etc/motd.d/99-ansible-managed && cat /etc/motd.d/99-ansible-managed"
 ```
