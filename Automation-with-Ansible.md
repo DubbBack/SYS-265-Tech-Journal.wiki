@@ -278,13 +278,12 @@ Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
 Start-Service sshd
 Set-Service -Name sshd -StartupType Automatic
 ```
-9.3 Force SSH to launch PowerShell (important for Ansible)  
+Force SSH to launch PowerShell (important for Ansible)  
 ```
 New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
 Restart-Service sshd
 ```
-9.4 SSH from controller  
-Run on controller:  
+SSH from controller  
 ```
 ssh <windows_admin_user>@mgmt01.wu.local
 exit
