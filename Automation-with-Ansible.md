@@ -143,13 +143,13 @@ Edit the inventory.txt add the datadog role over ansible01-colin
 1. Create an encrypted vars file for the API key (best practice)  
 From your Ansible project directory:  
 ```
-mkdir -p group_vars
-ansible-vault create group_vars/ansible01.yml
+mkdir -p host_vars
+ansible-vault create host_vars/ansible01.yml
 ```
 Password: Ch@mpl@1n!25  
 Put this inside the vault file:  
 ```
-datadog_api_key: "123456"
+datadog_api_key: "MyKey"
 datadog_site: "datadoghq.com"
 datadog_agent_major_version: 7
 ```
