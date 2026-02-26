@@ -239,3 +239,53 @@ ansible-playbook -i inventory.txt roles/rocky_simple.yml
 ```
 ansible ansible01-colin -i inventory.txt -b -m shell -a "rpm -q vim curl chrony && systemctl is-active chronyd && ls -l /etc/motd.d/99-ansible-managed && cat /etc/motd.d/99-ansible-managed"
 ```
+### Windows Automation Preparing MGMT01 for Ansible
+Run on controller:  
+```
+nano ~/ansible/inventory.txt
+```
+Use this Windows section and replace <your_passwd>:  
+```
+[windows_mgmt]
+mgmt01.wu.local
+
+[windows_wks]
+wks01.wu.local
+
+[windows:children]
+windows_mgmt
+windows_wks
+
+[windows_mgmt:vars]
+ansible_connection=ssh
+ansible_shell_type=powershell
+ansible_user=wu.dong-adm
+ansible_password=<your_passwd>
+
+[windows_wks:vars]
+ansible_connection=ssh
+ansible_shell_type=powershell
+ansible_user=wu.dong
+ansible_password=<your_passwd>
+```
+Run on MGMT01 Admin PowerShell:  
+```
+New-NetFirewallRule -DisplayName "Allow ICMPv4 Echo" -Protocol ICMPv4 -IcmpType 8 -Direction Inbound -Action Allow
+```
+Install OpenSSH Server on MGMT01  
+```
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name sshd -StartupType Automatic
+```
+9.3 Force SSH to launch PowerShell (important for Ansible)  
+```
+New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+Restart-Service sshd
+```
+9.4 SSH from controller  
+Run on controller:  
+```
+ssh <windows_admin_user>@mgmt01.wu.local
+exit
+```
