@@ -242,7 +242,7 @@ ansible ansible01-colin -i inventory.txt -b -m shell -a "rpm -q vim curl chrony 
 ### Windows Automation Preparing MGMT01 for Ansible
 Run on controller:  
 ```
-nano ~/ansible/inventory.txt
+nano ~/.ansible/inventory.txt
 ```
 Use this Windows section and replace <your_passwd>:  
 ```
@@ -397,7 +397,7 @@ net localgroup administrators "COLIN\colin.woodrow-adm" /add
 12.2 NEW inventory for Deliverable 12 installs
 Run on controller:
 ```
-nano ~/ansible/inventory.txt
+nano ~/.ansible/inventory.txt
 ```
 Update the user to admin for install time:
 ```
@@ -414,7 +414,7 @@ ansible_password=<your_passwd>
 ### Create windows software playbook
 Run on controller:  
 ```
-nano ~/ansible/roles/windows_software.yml
+nano ~/.ansible/roles/windows_software.yml
 ```
 Paste:
 ```
@@ -431,7 +431,7 @@ Paste:
 ```
 ### Run playbook
 ```
-cd ~/ansible
+cd ~/.ansible
 ansible-playbook -i inventory.txt roles/windows_software.yml
 ```
 12.5 Chocolatey BROKE on WKS01 (what happened + fix)
