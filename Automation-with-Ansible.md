@@ -388,3 +388,84 @@ Final Dev 11 command:
 ansible windows -i inventory.txt -m win_ping
 ```
 Expected: both pong
+### Install apps using Chocolatey
+Run on WKS01 Admin PowerShell:  
+```
+net localgroup administrators
+net localgroup administrators "WU\wu.dong-adm" /add
+```
+12.2 NEW inventory for Deliverable 12 installs
+Run on controller:
+```
+nano ~/ansible/inventory.txt
+```
+Update the user to admin for install time:
+```
+[windows]
+mgmt01-colin
+wks01-colin
+
+[windows_wks:vars]
+ansible_connection=ssh
+ansible_shell_type=powershell
+ansible_user=colin.woodrow-adm
+ansible_password=<your_passwd>
+```
+### Create windows software playbook
+Run on controller:  
+```
+nano ~/ansible/roles/windows_software.yml
+```
+Paste:
+```
+- name: Install Windows applications with Chocolatey
+  hosts: windows
+  tasks:
+    - name: Install Firefox, 7zip, and Notepad++
+      win_chocolatey:
+        name:
+          - firefox
+          - 7zip
+          - notepadplusplus
+        state: present
+```
+### Run playbook
+```
+cd ~/ansible
+ansible-playbook -i inventory.txt roles/windows_software.yml
+```
+12.5 Chocolatey BROKE on WKS01 (what happened + fix)
+Problem: Ansible bootstrap said choco.exe missing.
+
+Check file:
+```
+ansible wks01.wu.local -i inventory.txt -m win_shell -a "dir C:\ProgramData\chocolatey\bin\choco.exe"
+```
+### Run on WKS01 Admin PowerShell:
+```
+Remove-Item -Recurse -Force C:\ProgramData\chocolatey -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force "$env:ALLUSERSPROFILE\chocolatey" -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force "$env:TEMP\chocolatey" -ErrorAction SilentlyContinue
+shutdown /r /t 0
+```
+After reboot reinstall:
+```
+Set-ExecutionPolicy Bypass -Scope Process -Force;
+[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072;
+iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+```
+Verify from controller:  
+```
+ansible wks01.wu.local -i inventory.txt -m win_shell -a "dir C:\ProgramData\chocolatey\bin\choco.exe"
+```
+Re-run playbook:  
+```
+ansible-playbook -i inventory.txt roles/windows_software.yml
+```
+### Verify Notepad++ installed on MGMT01
+Chocolatey v2.6 removed --local-only. Use:  
+Run on MGMT01 PowerShell:  
+```
+choco list
+```
+Expected: notepadplusplus appears in the installed packages list.
