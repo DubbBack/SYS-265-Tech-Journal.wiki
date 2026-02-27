@@ -246,30 +246,18 @@ nano ~/ansible/inventory.txt
 ```
 Use this Windows section and replace <your_passwd>:  
 ```
-[windows]
-mgmt01-colin
-
 [windows_mgmt]
 mgmt01-colin.colin.local
-
-[windows_wks]
-wks01-colin.colin.local
-
-[windows:children]
-windows_mgmt
-windows_wks
-
 [windows_mgmt:vars]
 ansible_connection=ssh
 ansible_shell_type=powershell
 ansible_user=colin.woodrow-adm
 ansible_password=<your_passwd>
-
-[windows_wks:vars]
-ansible_connection=ssh
-ansible_shell_type=powershell
-ansible_user=colin.woodrow-adm
-ansible_password=<your_passwd>
+```
+Install sshpass:  
+```
+sudo apt update
+sudo apt install sshpass -y
 ```
 Run on MGMT01 Admin PowerShell:  
 ```
@@ -317,4 +305,19 @@ Run on WKS01 Admin PowerShell:
 New-NetFirewallRule -DisplayName "Allow ICMPv4 Echo" -Protocol ICMPv4 -IcmpType 8 -Direction Inbound -Action Allow
 ```
 11.3 Install OpenSSH Server on WKS01 and fix BITS
-Check OpenSSH state:
+Check OpenSSH state:  
+Add wks1 to your inventory  
+```
+[windows_wks]
+wks01-colin.colin.local
+
+[windows:children]
+windows_mgmt
+windows_wks
+
+[windows_wks:vars]
+ansible_connection=ssh
+ansible_shell_type=powershell
+ansible_user=colin.woodrow-adm
+ansible_password=<your_passwd>
+```
