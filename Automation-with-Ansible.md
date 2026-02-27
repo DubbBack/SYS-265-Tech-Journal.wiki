@@ -345,10 +345,14 @@ sc.exe start bits
 sc.exe query bits
 ```
 Expected after fix: STATE : 4 RUNNING  
-### Install OpenSSH using DISM:  
+### Install OpenSSH:  
 ```
-dism /online /Add-Capability /CapabilityName:OpenSSH.Server~~~~0.0.1.0
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
 ```
+## Problem Encountered:
+sshd.server was not installed or not present instead it says staged  
+The fix requires restarting the computer so it can update, which will take forever.  
+
 Start sshd + enable:
 ```
 Start-Service sshd
