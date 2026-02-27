@@ -392,7 +392,7 @@ Expected: both pong
 Run on WKS01 Admin PowerShell:  
 ```
 net localgroup administrators
-net localgroup administrators "WU\wu.dong-adm" /add
+net localgroup administrators "COLIN\colin.woodrow-adm" /add
 ```
 12.2 NEW inventory for Deliverable 12 installs
 Run on controller:
@@ -439,7 +439,7 @@ Problem: Ansible bootstrap said choco.exe missing.
 
 Check file:
 ```
-ansible wks01.wu.local -i inventory.txt -m win_shell -a "dir C:\ProgramData\chocolatey\bin\choco.exe"
+ansible wks01-colin.colin.local -i inventory.txt -m win_shell -a "dir C:\ProgramData\chocolatey\bin\choco.exe"
 ```
 ### Run on WKS01 Admin PowerShell:
 ```
@@ -456,7 +456,7 @@ iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocola
 ```
 Verify from controller:  
 ```
-ansible wks01.wu.local -i inventory.txt -m win_shell -a "dir C:\ProgramData\chocolatey\bin\choco.exe"
+ansible wks01-colin.colin.local -i inventory.txt -m win_shell -a "dir C:\ProgramData\chocolatey\bin\choco.exe"
 ```
 Re-run playbook:  
 ```
