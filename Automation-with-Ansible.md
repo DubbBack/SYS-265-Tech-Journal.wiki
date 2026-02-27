@@ -466,6 +466,6 @@ ansible-playbook -i inventory.txt roles/windows_software.yml
 Chocolatey v2.6 removed --local-only. Use:  
 Run on MGMT01 PowerShell:  
 ```
-choco list
+C:\ProgramData\chocolatey\bin\choco.exe list
 ```
 Expected: notepadplusplus appears in the installed packages list.
