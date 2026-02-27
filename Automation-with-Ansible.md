@@ -296,7 +296,7 @@ Fix: Add MGMT01 fingerprint to known_hosts
 Run on controller:
 ```
 cd ~/ansible
-ssh-keyscan -H mgmt01.wu.local >> ~/.ssh/known_hosts
+ssh-keyscan -H mgmt01-colin.colin.local >> ~/.ssh/known_hosts
 ssh-keyscan -H 10.0.5.10 >> ~/.ssh/known_hosts
 ```
 Run win_ping:
