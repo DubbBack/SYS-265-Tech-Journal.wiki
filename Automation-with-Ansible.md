@@ -250,10 +250,10 @@ Use this Windows section and replace <your_passwd>:
 mgmt01-colin
 
 [windows_mgmt]
-mgmt01.colin.local
+mgmt01-colin.colin.local
 
 [windows_wks]
-wks01.colin.local
+wks01-colin.colin.local
 
 [windows:children]
 windows_mgmt
