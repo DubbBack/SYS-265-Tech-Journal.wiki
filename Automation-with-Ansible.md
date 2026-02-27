@@ -246,11 +246,14 @@ nano ~/ansible/inventory.txt
 ```
 Use this Windows section and replace <your_passwd>:  
 ```
+[windows]
+mgmt01-colin
+
 [windows_mgmt]
-mgmt01.wu.local
+mgmt01.colin.local
 
 [windows_wks]
-wks01.wu.local
+wks01.colin.local
 
 [windows:children]
 windows_mgmt
@@ -259,13 +262,13 @@ windows_wks
 [windows_mgmt:vars]
 ansible_connection=ssh
 ansible_shell_type=powershell
-ansible_user=wu.dong-adm
+ansible_user=colin.woodrow-adm
 ansible_password=<your_passwd>
 
 [windows_wks:vars]
 ansible_connection=ssh
 ansible_shell_type=powershell
-ansible_user=wu.dong
+ansible_user=colin.woodrow-adm
 ansible_password=<your_passwd>
 ```
 Run on MGMT01 Admin PowerShell:  
@@ -285,6 +288,33 @@ Restart-Service sshd
 ```
 SSH from controller  
 ```
-ssh <windows_admin_user>@mgmt01.wu.local
+ssh colin.woodrow-adm@colin.local@mgmt01-colin
 exit
 ```
+win_ping to MGMT01  
+Fix: Add MGMT01 fingerprint to known_hosts
+Run on controller:
+```
+cd ~/ansible
+ssh-keyscan -H mgmt01.wu.local >> ~/.ssh/known_hosts
+ssh-keyscan -H 10.0.5.10 >> ~/.ssh/known_hosts
+```
+Run win_ping:
+```
+ansible windows_mgmt -i inventory.txt -m win_ping
+```
+win_ping to BOTH MGMT01 and WKS01  
+11.1 Confirm WKS01 network config  
+Run on WKS01:
+```
+ipconfig /all
+```
+Confirm WKS01 shows 10.0.5.150, GW 10.0.5.2, DNS 10.0.5.5, domain wu.local.
+
+Allow ping to WKS01  
+Run on WKS01 Admin PowerShell:  
+```
+New-NetFirewallRule -DisplayName "Allow ICMPv4 Echo" -Protocol ICMPv4 -IcmpType 8 -Direction Inbound -Action Allow
+```
+11.3 Install OpenSSH Server on WKS01 and fix BITS
+Check OpenSSH state:
