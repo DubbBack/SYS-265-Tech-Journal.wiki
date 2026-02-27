@@ -291,13 +291,13 @@ Run win_ping:
 ```
 ansible windows_mgmt -i inventory.txt -m win_ping
 ```
-win_ping to BOTH MGMT01 and WKS01  
+### Setup win_ping for BOTH MGMT01 and WKS01  
 11.1 Confirm WKS01 network config  
 Run on WKS01:
 ```
 ipconfig /all
 ```
-Confirm WKS01 shows 10.0.5.150, GW 10.0.5.2, DNS 10.0.5.5, domain wu.local.
+Confirm WKS01 shows 10.0.5.150, GW 10.0.5.2, DNS 10.0.5.5, domain colin.local.
 
 Allow ping to WKS01  
 Run on WKS01 Admin PowerShell:  
@@ -321,3 +321,66 @@ ansible_shell_type=powershell
 ansible_user=colin.woodrow-adm
 ansible_password=<your_passwd>
 ```
+Check OpenSSH state:
+```
+Get-WindowsCapability -Online | Where-Object Name -like "OpenSSH.Server*" | Select Name, State
+```
+Expected: NotPresent  
+Confirm internet:  
+```
+Test-NetConnection download.windowsupdate.com -Port 443
+Test-NetConnection www.microsoft.com -Port 443
+```
+Expected: TcpTestSucceeded : True  
+Check services:  
+```
+sc.exe query bits
+sc.exe query wuauserv
+```
+In my run, BITS was STOPPED, which caused install hangs.  
+Fix and start BITS:  
+```
+sc.exe config bits start= delayed-auto
+sc.exe start bits
+sc.exe query bits
+```
+Expected after fix: STATE : 4 RUNNING  
+### Install OpenSSH using DISM:  
+```
+dism /online /Add-Capability /CapabilityName:OpenSSH.Server~~~~0.0.1.0
+```
+Start sshd + enable:
+```
+Start-Service sshd
+Set-Service sshd -StartupType Automatic
+Get-Service sshd
+```
+Allow inbound TCP 22:
+```
+New-NetFirewallRule -Name "OpenSSH-Server-In-TCP" -DisplayName "OpenSSH Server (sshd)" -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22
+```
+Verify listening:
+```
+netstat -ano | findstr ":22"
+```
+Verify from controller:
+```
+nc -vz 10.0.5.150 22
+```
+11.4 Add WKS01 fingerprint to controller known_hosts
+```
+ssh-keyscan -H wks01-colin.colin.local >> ~/.ssh/known_hosts
+ssh-keyscan -H 10.0.5.150 >> ~/.ssh/known_hosts
+```
+11.5 Fix "Parameter format not correct - ;" (CMD vs PowerShell)
+Force PowerShell as the SSH default shell:
+```
+New-Item -Path HKLM:\SOFTWARE\OpenSSH -Force | Out-Null
+New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+Restart-Service sshd
+```
+Final Dev 11 command:
+```
+ansible windows -i inventory.txt -m win_ping
+```
+Expected: both pong
