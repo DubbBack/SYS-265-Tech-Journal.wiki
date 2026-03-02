@@ -30,3 +30,11 @@ Delete the old Test OU
 Set-ADOrganizationalUnit -Identity "OU=Test OU,DC=colin,DC=local" -ProtectedFromAccidentalDeletion $false
 Remove-ADOrganizationalUnit -Identity "OU=Test OU,DC=colin,DC=local" -Recursive -Confirm:$false
 ```
+## Problem Encountered:
+The first time I tried to remotely connect to ad01-colin in powershell:
+```
+Test-WSMan ad01-colin
+Resolve-DnsName ad01-colin
+$cred = Get-Credential
+Enter-PSSession -ComputerName ad01-colin.colin.local -Credential $cred
+```
