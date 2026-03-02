@@ -23,7 +23,7 @@ Get-ADComputer -Filter 'Name -like "WKS01*"' | Move-ADObject -TargetPath $ou
 ```
 Move the user account:  
 ```
-Get-ADUser -Identity "colin" | Move-ADObject -TargetPath $ou
+Get-ADUser -Identity "colin.woodrow-adm" | Move-ADObject -TargetPath $ou
 ```
 Delete the old Test OU
 ```
