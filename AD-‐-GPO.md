@@ -50,3 +50,6 @@ Move the putty-64bit-0.83-installer.msi into the software folder
 - Click Permissions and Set share permissions
 - Add Authenticated Users if it is not already there
 - Then give Authenticated Users: Read = Allow
+
+On wks01 open file explorer:  
+Open \\mgmt01-colin\Software this should show the putty installer.  
