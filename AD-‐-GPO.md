@@ -60,3 +60,8 @@ Click-by-click install steps (MGMT01)
 - Click Add Roles and Features
 - add the feature Group Policy Management
 - Click Install
+
+Open Group Policy Management and create the "Deploy SW" GPO:  
+Edit GPO -> Right Click and select edit  
+Right click Software installation -> New -> Package  
+Browse to the MSI using the UNC share: \\MGMT01-WU\Software\putty-64bit-0.83-installer.msi  
