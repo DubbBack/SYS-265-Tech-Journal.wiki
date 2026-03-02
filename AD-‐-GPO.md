@@ -53,3 +53,10 @@ Move the putty-64bit-0.83-installer.msi into the software folder
 
 On wks01 open file explorer:  
 Open \\mgmt01-colin\Software this should show the putty installer.  
+
+## Install Group Policy Management Console (GPMC)
+Click-by-click install steps (MGMT01)
+- Open Server Manager: Click Manage (top-right)
+- Click Add Roles and Features
+- add the feature Group Policy Management
+- Click Install
