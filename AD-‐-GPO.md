@@ -38,3 +38,15 @@ Resolve-DnsName ad01-colin
 $cred = Get-Credential
 Enter-PSSession -ComputerName ad01-colin.colin.local -Credential $cred
 ```
+## Deploying Software via GPO:
+On mgmt01-colin open file explorer and right click "C:\", create a new folder called Software.  
+Move the putty-64bit-0.83-installer.msi into the software folder  
+- Open folder Properties and Right-click C:\Software
+- Click Properties and Share the folder
+- Go to the Sharing tab
+- Click Advanced Sharing
+- Check: Share this folder
+- Set the Share name to: Software
+- Click Permissions and Set share permissions
+- Add Authenticated Users if it is not already there
+- Then give Authenticated Users: Read = Allow
