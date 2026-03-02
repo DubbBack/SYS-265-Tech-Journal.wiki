@@ -27,6 +27,6 @@ Get-ADUser -Identity "colin.woodrow-adm" | Move-ADObject -TargetPath $ou
 ```
 Delete the old Test OU
 ```
-Set-ADOrganizationalUnit -Identity "OU=Test OU,DC=colin,DC=local" -ProtectedFromAccidentalDeletion $false
-Remove-ADOrganizationalUnit -Identity "OU=Test OU,DC=colin,DC=local" -Recursive -Confirm:$false
+Set-ADOrganizationalUnit -Identity "OU=Software Deploy,DC=colin,DC=local" -ProtectedFromAccidentalDeletion $false
+Remove-ADOrganizationalUnit -Identity "OU=Software Deploy,DC=colin,DC=local" -Recursive -Confirm:$false
 ```
