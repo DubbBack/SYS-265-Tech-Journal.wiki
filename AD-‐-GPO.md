@@ -44,8 +44,9 @@ Move the putty-64bit-0.83-installer.msi into the software folder
 - Open folder Properties and Right-click C:\Software
 - Click Properties and Share the folder
 - Go to the Sharing tab
-- Click Advanced Sharing
+- Click Share...
 - Check: Share this folder
+- Share with Domain Computers: Read
 - Set the Share name to: Software
 - Click Permissions and Set share permissions
 - Add Authenticated Users if it is not already there
@@ -83,4 +84,12 @@ Test-ComputerSecureChannel -Verbose
 If this returns false
 ```
 Test-ComputerSecureChannel -Repair -Credential colin\Administrator
+```
+### Look at Event Viewer on wks01-colin:
+Find the Event Log that shows the successfully deployed GPO  
+
+### Take a screenshot in powershell displaying the only single System information event log showing the successful installation:  
+
+```
+Get-WinEvent -LogName System | Where-Object { $_.ProviderName -eq "Application Management Group Policy" -and $_.Message -match "PuTTY" -and $_.Message -match "succeeded" } | Select-Object -First 1 TimeCreated, ProviderName, Id, LevelDisplayName, Message | Format-List
 ```
