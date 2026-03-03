@@ -87,6 +87,7 @@ Test-ComputerSecureChannel -Repair -Credential colin\Administrator
 ```
 ### Look at Event Viewer on wks01-colin:
 Find the Event Log that shows the successfully deployed GPO  
+<img width="1104" height="774" alt="image" src="https://github.com/user-attachments/assets/188365f9-f9c5-4120-96b2-6a76e142dbef" />
 
 ### Take a screenshot in powershell displaying the only single System information event log showing the successful installation:  
 
