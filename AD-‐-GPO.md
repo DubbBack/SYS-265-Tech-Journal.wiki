@@ -71,4 +71,16 @@ On wks01-colin run the following command in powershell as admin:
 * gpupdate /force
 
 If this prompts you to restart your computer, then it was deployed successfully.  
-### If this fails, test these on wks01-colin:
+### Conflict encountered: time not sync'd
+```
+w32tm /query /source
+w32tm /resync
+```
+This shows that the time is not sync'd and that it can't resync on it's own  
+```
+Test-ComputerSecureChannel -Verbose
+```
+If this returns false
+```
+Test-ComputerSecureChannel -Repair -Credential colin\Administrator
+```
