@@ -65,3 +65,10 @@ Open Group Policy Management and create the "Deploy SW" GPO:
 Edit GPO -> Right Click and select edit  
 Right click Software installation -> New -> Package  
 Browse to the MSI using the UNC share: \\MGMT01-WU\Software\putty-64bit-0.83-installer.msi  
+
+## Deploy GPO on wks01-colin
+On wks01-colin run the following command in powershell as admin:
+* gpupdate /force
+
+If this prompts you to restart your computer, then it was deployed successfully.  
+### If this fails, test these on wks01-colin:
