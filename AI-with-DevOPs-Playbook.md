@@ -8,6 +8,10 @@ ansible-playbook -i inventory.txt roles/spring_break_ansible_labs_colin.yml --ch
 ansible-playbook -i inventory.txt roles/spring_break_ansible_labs_colin.yml --tags group01
 ```
 ```
+ssh colin.woodrow-adm@mgmt01-colin
+ansible mgmt01-colin -i inventory.txt -m ansible.windows.win_ping -vvv
+```
+```
 [datadog]
 ansible01-colin
 
