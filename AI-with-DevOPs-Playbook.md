@@ -7,6 +7,33 @@ ansible-playbook -i inventory.txt roles/spring_break_ansible_labs_colin.yml --ch
 ```
 ansible-playbook -i inventory.txt roles/spring_break_ansible_labs_colin.yml --tags group01
 ```
+```
+[datadog]
+ansible01-colin
+
+[webmin]
+ansible02-colin
+
+[windows_dc]
+ad01-colin
+
+[windows_mgmt]
+mgmt01-colin
+
+[windows_wks]
+wks01-colin ansible_host=10.0.5.150
+
+[windows:children]
+windows_dc
+windows_mgmt
+windows_wks
+
+[windows:vars]
+ansible_connection=ssh
+ansible_shell_type=powershell
+ansible_user=colin.woodrow-adm
+ansible_password=DubbBack4Days!
+```
 
 ```
 ---
