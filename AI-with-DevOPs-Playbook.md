@@ -2,10 +2,10 @@
 nano spring_break_ansible_labs_colin.yml
 ```
 ```
-ansible-playbook -i inventory.txt spring_break_ansible_labs_colin.yml --check --tags group01
+ansible-playbook -i inventory.txt roles/spring_break_ansible_labs_colin.yml --check --tags group01
 ```
 ```
-ansible-playbook -i inventory.txt spring_break_ansible_labs_colin.yml --tags group01
+ansible-playbook -i inventory.txt roles/spring_break_ansible_labs_colin.yml --tags group01
 ```
 
 ```
